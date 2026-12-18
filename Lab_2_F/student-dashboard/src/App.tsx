@@ -2,6 +2,8 @@ import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
 import StatBadge from './components/StateBadge.tsx';
 import { useState, useEffect } from 'react';
+import SearchBar from './components/SearchBar';
+import SortControls from './components/SortControls.tsx';
 import './App.css';
 
 type Course = {
@@ -64,7 +66,8 @@ function App() {
 
     const [students, setStudents] = useState<Student[]>([]);
     const [loading, setLoading] = useState(true);
-
+    const [searchQuery, setSearchQuery] = useState("");
+    const [sortOrder, setSortOrder] = useState("default");
     useEffect(() => {
         const timer = setTimeout(() => {
             setStudents(studentData);
@@ -73,6 +76,22 @@ function App() {
 
         return () => clearTimeout(timer);
     }, []);
+
+    const filteredStudents = students.filter((student) =>
+    student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    student.major.toLowerCase().includes(searchQuery.toLowerCase())
+);
+    const sortedStudents = [...filteredStudents].sort((a, b) => {
+    if (sortOrder === "name") {
+        return a.name.localeCompare(b.name);
+    }
+
+    if (sortOrder === "gpa") {
+        return b.gpa - a.gpa;
+    }
+
+    return 0;
+});
 
     if (loading) {
         return (
@@ -88,6 +107,7 @@ function App() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Welcome to the Student Management System"
+                favoriteCount={0}
             />
 
             <main className="dashboard">
@@ -102,14 +122,27 @@ function App() {
                 </div>
 
                 <h2>Student Information</h2>
+                <SearchBar
+                   searchQuery={searchQuery}
+                   setSearchQuery={setSearchQuery}
+                />
+
+                <SortControls
+                    sortOrder={sortOrder}
+                    setSortOrder={setSortOrder}
+                />
 
                 <div className="student-container">
-                    {students.map((student, index) => (
-                        <StudentCard
-                            key={index}
-                            student={student}
-                        />
-                    ))}
+                     {sortedStudents.length > 0 ? (
+                         sortedStudents.map((student) => (
+                             <StudentCard
+                                 key={student.id}
+                                 student={student}
+                              />
+                     ))
+                   ) : (
+                          <p>No students found!</p>
+                    )}
                 </div>
 
             </main>
