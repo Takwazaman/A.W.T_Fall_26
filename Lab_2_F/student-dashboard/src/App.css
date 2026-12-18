@@ -121,7 +121,9 @@
     .stats {
         flex-direction: column;
     }
-    .loading {
+}
+
+.loading {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -143,5 +145,32 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    margin: 15px 0 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-bar:focus {
+    border-color: var(--primary-color);
+    .favorite-button {
+    padding: 8px 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: #facc15;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.favorite-button:hover {
+    opacity: 0.8;
 }
 }
