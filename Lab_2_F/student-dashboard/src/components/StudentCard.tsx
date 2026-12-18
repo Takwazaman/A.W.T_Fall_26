@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import CourseTag from './CourseTag';
-import StatBadge from './StateBadge';
+import { useState } from 'react';
+import CourseTag from './CourseTag.tsx';
+import StatBadge from './StateBadge.tsx';
 
 type Course = {
     courseName: string;
@@ -21,6 +22,8 @@ type StudentCardProps = {
 
 function StudentCard({ student }: StudentCardProps) {
 
+    const [isFavorite, setIsFavorite] = useState(false);
+
     return (
         <div className="student-card">
 
@@ -31,6 +34,13 @@ function StudentCard({ student }: StudentCardProps) {
             <p>Major: {student.major}</p>
 
             <StatBadge label="GPA" value={student.gpa} />
+
+            <button
+                onClick={() => setIsFavorite(!isFavorite)}
+                className="favorite-button"
+            >
+                {isFavorite ? "★ Favorited" : "☆ Add to Favorites"}
+            </button>
 
             <h3>Enrolled Courses</h3>
 
